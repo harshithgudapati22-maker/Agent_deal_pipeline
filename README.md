@@ -2,7 +2,7 @@
 
 A deal pipeline for a real estate agent who buys houses for investors, and for his manager. It keeps the agent's 30 live deals from slipping, and lets the manager see the whole pipeline without a status meeting.
 
-**Live URL:** _add after deploy_
+**Live URL:** https://agent-deal-pipeline.vercel.app
 **Track:** 2, Agent Deal Pipeline
 **Video walkthrough:** _add after recording_
 **Demo login:** none needed. Pick **Agent → Daniel** or **Manager → Priya** on the first page.
