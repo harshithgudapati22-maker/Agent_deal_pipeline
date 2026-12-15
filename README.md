@@ -4,7 +4,7 @@ A deal pipeline for a real estate agent who buys houses for investors, and for h
 
 **Live URL:** https://agent-deal-pipeline.vercel.app
 **Track:** 2, Agent Deal Pipeline
-**Video walkthrough:** _add after recording_
+**Video walkthrough:** https://drive.google.com/file/d/18oAVggtBte4DwUiVml7nMOhLSSUofauG/view?usp=sharing
 **Demo login:** none needed. Pick **Agent → Daniel** or **Manager → Priya** on the first page.
 
 ---
