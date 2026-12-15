@@ -69,9 +69,14 @@ export function canMove(from: Stage, to: Stage): boolean {
   return isForwardMove(from, to) || isBackMove(from, to);
 }
 
-/** The moves the "Move stage" control offers for a stage, forward first. */
+/**
+ * The moves the "Move stage" control offers for a stage: forward (or Closed) first,
+ * so it's the one picked by default, then the move back, then Dead.
+ */
 export function allowedMoves(from: Stage): Stage[] {
-  return ALL_STAGES.filter((to) => to !== from && canMove(from, to));
+  const moves = ALL_STAGES.filter((to) => to !== from && canMove(from, to));
+  const rank = (to: Stage) => (to === "dead" ? 2 : isBackMove(from, to) ? 1 : 0);
+  return moves.sort((a, b) => rank(a) - rank(b));
 }
 
 /** What a move needs besides the target stage. */

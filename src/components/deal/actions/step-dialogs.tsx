@@ -78,6 +78,10 @@ export function NextStepDialog({ deal, today, onClose }: DialogProps) {
       pending={pending}
       error={form.formState.errors.root?.message}
     >
+      <p className="text-sm text-ink-2">
+        The one thing you&apos;ll do next on this deal, and when. On that day it shows under Due today in the Daily Brief.
+        If the date passes, the deal turns red as Overdue.
+      </p>
       <StepFields form={form} today={today} idPrefix="step" />
     </ActionDialog>
   );

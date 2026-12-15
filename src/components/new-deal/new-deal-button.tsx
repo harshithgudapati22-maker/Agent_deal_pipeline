@@ -176,7 +176,7 @@ export function NewDealButton({ role, today, agents, leadSources, basePath }: Pr
               </p>
             )}
           </form>
-          <DialogFooter className="flex-row justify-end gap-2 border-t border-line px-5 py-3">
+          <DialogFooter className="m-0 flex-row justify-end gap-2 border-t border-line px-5 py-3">
             <Button type="button" variant="outline" className="h-10" onClick={requestClose}>
               Cancel
             </Button>

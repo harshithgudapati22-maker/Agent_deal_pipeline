@@ -42,6 +42,14 @@ function moveLabel(from: Stage, to: Stage): string {
   return `→ ${STAGE_LABELS[to]}`;
 }
 
+/** The main button names the move, so it's clear before clicking: "Move to Negotiating". */
+function submitLabel(from: Stage, to: Stage): string {
+  if (to === "dead") return "Mark dead";
+  if (to === "closed") return "Mark closed";
+  if (isBackMove(from, to)) return `Move back to ${STAGE_LABELS[to]}`;
+  return `Move to ${STAGE_LABELS[to]}`;
+}
+
 const asText = (n: number | null) => (n === null ? "" : String(n));
 
 export function MoveDialog({ deal, today, onClose, initialTo }: { deal: DealLite; today: string; onClose: () => void; initialTo?: Stage }) {
@@ -80,7 +88,7 @@ export function MoveDialog({ deal, today, onClose, initialTo }: { deal: DealLite
       onSubmit={onSubmit}
       pending={pending}
       error={e.root?.message}
-      submitLabel={to === "dead" ? "Mark dead" : to === "closed" ? "Mark closed" : "Move"}
+      submitLabel={submitLabel(deal.stage, to)}
       wide
     >
       {!initialTo && (
@@ -152,7 +160,10 @@ export function MoveDialog({ deal, today, onClose, initialTo }: { deal: DealLite
 
       {!final && (
         <div className="space-y-3 rounded-lg border border-line bg-page p-3">
-          <p className="text-sm text-ink-2">Next step for the new stage (optional). Leave it empty for “No next step”.</p>
+          <p className="text-sm text-ink-2">
+            Optional: what you&apos;ll do next on this deal in its new stage, and when. If you leave it empty, the deal
+            shows a “No next step” alert until you set one.
+          </p>
           <Field label="Next step" htmlFor="move-step" error={e.nextStepText?.message}>
             <Input id="move-step" className={inputClass} maxLength={200} {...form.register("nextStepText")} />
           </Field>

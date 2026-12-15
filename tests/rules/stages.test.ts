@@ -38,9 +38,11 @@ describe("canMove", () => {
     expect(canMove("closed", "closing")).toBe(false);
   });
 
-  it("offers only allowed moves", () => {
-    expect(allowedMoves("negotiating")).toEqual(["evaluating", "under_contract", "dead"]);
+  it("offers only allowed moves, forward first, then back, then dead", () => {
+    expect(allowedMoves("negotiating")).toEqual(["under_contract", "evaluating", "dead"]);
+    expect(allowedMoves("due_diligence")).toEqual(["closing", "negotiating", "dead"]);
     expect(allowedMoves("closing")).toEqual(["closed", "dead"]);
+    expect(allowedMoves("new_lead")).toEqual(["evaluating", "dead"]);
   });
 });
 

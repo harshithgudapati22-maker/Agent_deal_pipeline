@@ -93,7 +93,7 @@ export function ActionDialog({
             </p>
           )}
         </form>
-        <DialogFooter className="flex-row justify-end gap-2 border-t border-line px-5 py-3">
+        <DialogFooter className="m-0 flex-row justify-end gap-2 border-t border-line px-5 py-3">
           {footerExtra}
           <Button type="button" variant="outline" className="h-10" onClick={() => onOpenChange(false)}>
             Cancel
