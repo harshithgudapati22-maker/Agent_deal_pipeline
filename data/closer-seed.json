@@ -1,0 +1,6020 @@
+{
+  "_readme": "Closer seed generator: random, rule-following deals from the 30 seed properties.\n\nNothing is scripted per deal. Every deal is drawn from the probabilities below.\nThe script tries random seeds in order and keeps the first one whose data passes\ncheck_seed.coverage(), i.e. every agreed test case appears at least once.\n\nTimes are relative, so a reset rebuilds them from \"today\":\n  {\"day\": -3, \"time\": \"10:15\"}   -> 3 calendar days ago, 10:15 Eastern\n  {\"day\": 0, \"minutes_ago\": 45}  -> today, 45 minutes before the reset\nDue dates and closing dates are {\"day\": N} (negative = past, 0 = today).\n\nUsage: python3 generate_seed.py properties.json out.json",
+  "random_seed": 979,
+  "agents": [
+    {
+      "id": "daniel",
+      "name": "Daniel",
+      "role": "agent"
+    },
+    {
+      "id": "alex",
+      "name": "Alex",
+      "role": "agent",
+      "label": "Alex (test agent)"
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "role": "manager"
+    }
+  ],
+  "stale_limits_days": {
+    "new_lead": 2,
+    "evaluating": 5,
+    "offer_sent": 3,
+    "negotiating": 3,
+    "under_contract": 5,
+    "due_diligence": 7,
+    "closing": 3
+  },
+  "deals": [
+    {
+      "id": "D01",
+      "property_id": "P001",
+      "agent": "daniel",
+      "seller": {
+        "name": "Rosa Delgado",
+        "phone": "(555) 0100-3007",
+        "email": "rosa.delgado@example.com"
+      },
+      "lead_source": null,
+      "stage": "negotiating",
+      "offer_price": 144000,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Respond to seller counter",
+        "due": {
+          "day": -1
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D02",
+      "property_id": "P002",
+      "agent": "daniel",
+      "seller": {
+        "name": "Marcus Bell",
+        "phone": "(555) 0101-6738",
+        "email": "marcus.bell@example.com"
+      },
+      "lead_source": "Partner Feed",
+      "stage": "offer_sent",
+      "offer_price": 142000,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Follow up with seller on offer",
+        "due": {
+          "day": 4
+        },
+        "assigned_by": "priya"
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D03",
+      "property_id": "P003",
+      "agent": "daniel",
+      "seller": {
+        "name": "Linh Nguyen",
+        "phone": "(555) 0102-8001",
+        "email": "linh.nguyen@example.com"
+      },
+      "lead_source": "Partner Feed",
+      "stage": "dead",
+      "offer_price": null,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": null,
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": "No response",
+      "property_overrides": {}
+    },
+    {
+      "id": "D04",
+      "property_id": "P004",
+      "agent": "daniel",
+      "seller": {
+        "name": "Tom Whitaker",
+        "phone": "(555) 0103-4269",
+        "email": "tom.whitaker@example.com"
+      },
+      "lead_source": null,
+      "stage": "due_diligence",
+      "offer_price": 139000,
+      "contract_price": 141000,
+      "expected_close": {
+        "day": 18
+      },
+      "next_step": {
+        "text": "Review inspection report with investor",
+        "due": {
+          "day": 1
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D05",
+      "property_id": "P005",
+      "agent": "daniel",
+      "seller": {
+        "name": "Aisha Karim",
+        "phone": "(555) 0104-6819",
+        "email": "aisha.karim@example.com"
+      },
+      "lead_source": "County Records",
+      "stage": "offer_sent",
+      "offer_price": 273000,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Follow up with seller on offer",
+        "due": {
+          "day": 0
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D06",
+      "property_id": "P006",
+      "agent": "daniel",
+      "seller": {
+        "name": "Gloria Vance",
+        "phone": "(555) 0105-8891",
+        "email": "gloria.vance@example.com"
+      },
+      "lead_source": "Legacy System",
+      "stage": "negotiating",
+      "offer_price": 120000,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Respond to seller counter",
+        "due": {
+          "day": 5
+        },
+        "assigned_by": "priya"
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D07",
+      "property_id": "P007",
+      "agent": "daniel",
+      "seller": {
+        "name": "Dev Patel",
+        "phone": "(555) 0106-1767",
+        "email": "dev.patel@example.com"
+      },
+      "lead_source": "County Records",
+      "stage": "evaluating",
+      "offer_price": null,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Walkthrough and repair estimate",
+        "due": {
+          "day": 0
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D08",
+      "property_id": "P008",
+      "agent": "daniel",
+      "seller": {
+        "name": "Brenda Holt",
+        "phone": "(555) 0107-2220",
+        "email": "brenda.holt@example.com"
+      },
+      "lead_source": "Agent Listing",
+      "stage": "offer_sent",
+      "offer_price": 218000,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Follow up with seller on offer",
+        "due": {
+          "day": 2
+        },
+        "assigned_by": "priya"
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {
+        "arv_estimate": 360000
+      }
+    },
+    {
+      "id": "D09",
+      "property_id": "P009",
+      "agent": "daniel",
+      "seller": {
+        "name": "Samuel Ortiz",
+        "phone": "(555) 0108-1935",
+        "email": "samuel.ortiz@example.com"
+      },
+      "lead_source": "Partner Feed",
+      "stage": "dead",
+      "offer_price": 278000,
+      "contract_price": 290000,
+      "expected_close": {
+        "day": 21
+      },
+      "next_step": null,
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": "Bad inspection",
+      "property_overrides": {}
+    },
+    {
+      "id": "D10",
+      "property_id": "P010",
+      "agent": "daniel",
+      "seller": {
+        "name": "Keisha Monroe",
+        "phone": "(555) 0109-2057",
+        "email": "keisha.monroe@example.com"
+      },
+      "lead_source": "Legacy System",
+      "stage": "under_contract",
+      "offer_price": 147000,
+      "contract_price": 179000,
+      "expected_close": {
+        "day": 10
+      },
+      "next_step": {
+        "text": "Confirm earnest money received",
+        "due": {
+          "day": 2
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D11",
+      "property_id": "P011",
+      "agent": "daniel",
+      "seller": {
+        "name": "Frank Lindqvist",
+        "phone": "(555) 0110-8343",
+        "email": "frank.lindqvist@example.com"
+      },
+      "lead_source": "Partner Feed",
+      "stage": "due_diligence",
+      "offer_price": 175000,
+      "contract_price": 178000,
+      "expected_close": {
+        "day": 8
+      },
+      "next_step": {
+        "text": "Review inspection report with investor",
+        "due": {
+          "day": -3
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D12",
+      "property_id": "P012",
+      "agent": "daniel",
+      "seller": {
+        "name": "Nadia Haddad",
+        "phone": "(555) 0111-9305",
+        "email": "nadia.haddad@example.com"
+      },
+      "lead_source": null,
+      "stage": "evaluating",
+      "offer_price": null,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Walkthrough and repair estimate",
+        "due": {
+          "day": 4
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": {
+        "until": {
+          "day": 4
+        },
+        "reason": "Seller traveling, back next week"
+      },
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D13",
+      "property_id": "P013",
+      "agent": "daniel",
+      "seller": {
+        "name": "Curtis Boone",
+        "phone": "(555) 0112-8700",
+        "email": "curtis.boone@example.com"
+      },
+      "lead_source": "Legacy System",
+      "stage": "negotiating",
+      "offer_price": 93000,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Respond to seller counter",
+        "due": {
+          "day": -4
+        },
+        "assigned_by": "priya"
+      },
+      "on_hold": null,
+      "snooze": {
+        "until": {
+          "day": 3
+        },
+        "reason": "Waiting on investor decision"
+      },
+      "priority_flag": {
+        "note": "Seller called the office. Follow up today.",
+        "flagged_at": {
+          "day": -7,
+          "time": "21:03"
+        },
+        "acknowledged": true
+      },
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D14",
+      "property_id": "P014",
+      "agent": "daniel",
+      "seller": {
+        "name": "Ellen Park",
+        "phone": "(555) 0113-7982",
+        "email": "ellen.park@example.com"
+      },
+      "lead_source": "Agent Listing",
+      "stage": "new_lead",
+      "offer_price": null,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Call seller to introduce and qualify",
+        "due": {
+          "day": 5
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D15",
+      "property_id": "P015",
+      "agent": "daniel",
+      "seller": {
+        "name": "Ray Castillo",
+        "phone": "(555) 0114-6316",
+        "email": "ray.castillo@example.com"
+      },
+      "lead_source": "Partner Feed",
+      "stage": "evaluating",
+      "offer_price": null,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Walkthrough and repair estimate",
+        "due": {
+          "day": 0
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D16",
+      "property_id": "P016",
+      "agent": "daniel",
+      "seller": {
+        "name": "Joan Whitfield",
+        "phone": "(555) 0115-4936",
+        "email": "joan.whitfield@example.com"
+      },
+      "lead_source": "Partner Feed",
+      "stage": "closed",
+      "offer_price": 95000,
+      "contract_price": 101000,
+      "expected_close": {
+        "day": 0
+      },
+      "next_step": null,
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D17",
+      "property_id": "P017",
+      "agent": "daniel",
+      "seller": {
+        "name": "Omar Siddiqui",
+        "phone": "(555) 0116-5896",
+        "email": "omar.siddiqui@example.com"
+      },
+      "lead_source": "Legacy System",
+      "stage": "closing",
+      "offer_price": 153000,
+      "contract_price": 156000,
+      "expected_close": {
+        "day": 5
+      },
+      "next_step": {
+        "text": "Confirm settlement date with title",
+        "due": {
+          "day": 2
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D18",
+      "property_id": "P018",
+      "agent": "daniel",
+      "seller": {
+        "name": "Pat Kowalski",
+        "phone": "(555) 0117-3810",
+        "email": "pat.kowalski@example.com"
+      },
+      "lead_source": "County Records",
+      "stage": "closed",
+      "offer_price": 114000,
+      "contract_price": 121000,
+      "expected_close": {
+        "day": -12
+      },
+      "next_step": null,
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D19",
+      "property_id": "P019",
+      "agent": "daniel",
+      "seller": {
+        "name": "Tanya Brooks",
+        "phone": "(555) 0118-5630",
+        "email": "tanya.brooks@example.com"
+      },
+      "lead_source": "Partner Feed",
+      "stage": "closing",
+      "offer_price": 292000,
+      "contract_price": 316000,
+      "expected_close": {
+        "day": -2
+      },
+      "next_step": {
+        "text": "Confirm settlement date with title",
+        "due": {
+          "day": 4
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D20",
+      "property_id": "P020",
+      "agent": "daniel",
+      "seller": {
+        "name": "Hector Ruiz",
+        "phone": "(555) 0119-3319",
+        "email": "hector.ruiz@example.com"
+      },
+      "lead_source": "Agent Listing",
+      "stage": "closing",
+      "offer_price": 80000,
+      "contract_price": 87000,
+      "expected_close": {
+        "day": -2
+      },
+      "next_step": {
+        "text": "Confirm settlement date with title",
+        "due": {
+          "day": 0
+        },
+        "assigned_by": "priya"
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D21",
+      "property_id": "P021",
+      "agent": "daniel",
+      "seller": {
+        "name": "Ivy Chen",
+        "phone": "(555) 0120-2424",
+        "email": "ivy.chen@example.com"
+      },
+      "lead_source": "Legacy System",
+      "stage": "offer_sent",
+      "offer_price": 177000,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Follow up with seller on offer",
+        "due": {
+          "day": -1
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": {
+        "note": "High value, give this priority.",
+        "flagged_at": {
+          "day": 0,
+          "minutes_ago": 46
+        },
+        "acknowledged": true
+      },
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D22",
+      "property_id": "P022",
+      "agent": "daniel",
+      "seller": {
+        "name": "Walter Greene",
+        "phone": "(555) 0121-6507",
+        "email": "walter.greene@example.com"
+      },
+      "lead_source": "Agent Listing",
+      "stage": "evaluating",
+      "offer_price": null,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Walkthrough and repair estimate",
+        "due": {
+          "day": 5
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D23",
+      "property_id": "P023",
+      "agent": "daniel",
+      "seller": {
+        "name": "Maria Santos",
+        "phone": "(555) 0122-9981",
+        "email": "maria.santos@example.com"
+      },
+      "lead_source": "County Records",
+      "stage": "due_diligence",
+      "offer_price": 126000,
+      "contract_price": 128000,
+      "expected_close": {
+        "day": 14
+      },
+      "next_step": {
+        "text": "Review inspection report with investor",
+        "due": {
+          "day": 2
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D24",
+      "property_id": "P024",
+      "agent": "daniel",
+      "seller": {
+        "name": "Leon Fischer",
+        "phone": "(555) 0123-6918",
+        "email": "leon.fischer@example.com"
+      },
+      "lead_source": "Partner Feed",
+      "stage": "negotiating",
+      "offer_price": 89000,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": null,
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D25",
+      "property_id": "P025",
+      "agent": "daniel",
+      "seller": {
+        "name": "Carla Mendes",
+        "phone": "(555) 0124-5761",
+        "email": "carla.mendes@example.com"
+      },
+      "lead_source": "County Records",
+      "stage": "new_lead",
+      "offer_price": null,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Call seller to introduce and qualify",
+        "due": {
+          "day": 10
+        },
+        "assigned_by": null
+      },
+      "on_hold": {
+        "reason": "Seller waiting on probate",
+        "resume": {
+          "day": 10
+        }
+      },
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D26",
+      "property_id": "P026",
+      "agent": "daniel",
+      "seller": {
+        "name": "Bobby Tran",
+        "phone": "(555) 0125-1703",
+        "email": "bobby.tran@example.com"
+      },
+      "lead_source": "County Records",
+      "stage": "offer_sent",
+      "offer_price": 143000,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Follow up with seller on offer",
+        "due": {
+          "day": 3
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D27",
+      "property_id": "P027",
+      "agent": "daniel",
+      "seller": {
+        "name": "Ruth Abernathy",
+        "phone": "(555) 0126-8174",
+        "email": "ruth.abernathy@example.com"
+      },
+      "lead_source": "County Records",
+      "stage": "under_contract",
+      "offer_price": 211000,
+      "contract_price": 229000,
+      "expected_close": {
+        "day": 27
+      },
+      "next_step": {
+        "text": "Confirm earnest money received",
+        "due": {
+          "day": 0
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {
+        "arv_estimate": 338000
+      }
+    },
+    {
+      "id": "D28",
+      "property_id": "P028",
+      "agent": "daniel",
+      "seller": {
+        "name": "Andre Wallace",
+        "phone": "(555) 0127-2634",
+        "email": "andre.wallace@example.com"
+      },
+      "lead_source": "Agent Listing",
+      "stage": "due_diligence",
+      "offer_price": 98000,
+      "contract_price": 100000,
+      "expected_close": {
+        "day": 10
+      },
+      "next_step": {
+        "text": "Review inspection report with investor",
+        "due": {
+          "day": 5
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": {
+        "until": {
+          "day": 3
+        },
+        "reason": "Seller traveling, back next week"
+      },
+      "priority_flag": {
+        "note": "Seller called the office. Follow up today.",
+        "flagged_at": {
+          "day": -7,
+          "time": "08:52"
+        },
+        "acknowledged": false
+      },
+      "dead_reason": null,
+      "property_overrides": {
+        "arv_estimate": 157000
+      }
+    },
+    {
+      "id": "D29",
+      "property_id": "P029",
+      "agent": "daniel",
+      "seller": {
+        "name": "Sun-Hee Kim",
+        "phone": "(555) 0128-5068",
+        "email": "sun-hee.kim@example.com"
+      },
+      "lead_source": "County Records",
+      "stage": "evaluating",
+      "offer_price": null,
+      "contract_price": null,
+      "expected_close": null,
+      "next_step": {
+        "text": "Walkthrough and repair estimate",
+        "due": {
+          "day": 7
+        },
+        "assigned_by": null
+      },
+      "on_hold": {
+        "reason": "Tenant lease ends next month",
+        "resume": {
+          "day": 7
+        }
+      },
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    },
+    {
+      "id": "D30",
+      "property_id": "P030",
+      "agent": "daniel",
+      "seller": {
+        "name": "George Pruitt",
+        "phone": "(555) 0129-6211",
+        "email": "george.pruitt@example.com"
+      },
+      "lead_source": "County Records",
+      "stage": "under_contract",
+      "offer_price": 238000,
+      "contract_price": 263000,
+      "expected_close": {
+        "day": 22
+      },
+      "next_step": {
+        "text": "Confirm earnest money received",
+        "due": {
+          "day": 2
+        },
+        "assigned_by": null
+      },
+      "on_hold": null,
+      "snooze": null,
+      "priority_flag": null,
+      "dead_reason": null,
+      "property_overrides": {}
+    }
+  ],
+  "history": [
+    {
+      "deal_id": "D01",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -6,
+        "time": "10:24"
+      },
+      "id": "E0001"
+    },
+    {
+      "deal_id": "D01",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -3
+      },
+      "at": {
+        "day": -6,
+        "time": "11:19"
+      },
+      "id": "E0002"
+    },
+    {
+      "deal_id": "D01",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller asked about closing timeline",
+      "at": {
+        "day": -6,
+        "time": "13:52"
+      },
+      "id": "E0003"
+    },
+    {
+      "deal_id": "D01",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -5,
+        "time": "13:27"
+      },
+      "id": "E0004"
+    },
+    {
+      "deal_id": "D01",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -2
+      },
+      "at": {
+        "day": -5,
+        "time": "14:08"
+      },
+      "id": "E0005"
+    },
+    {
+      "deal_id": "D01",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller still interested, wants to think",
+      "at": {
+        "day": -5,
+        "time": "15:34"
+      },
+      "id": "E0006"
+    },
+    {
+      "deal_id": "D01",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 144000
+      },
+      "at": {
+        "day": -4,
+        "time": "16:43"
+      },
+      "id": "E0007"
+    },
+    {
+      "deal_id": "D01",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -1
+      },
+      "at": {
+        "day": -4,
+        "time": "16:58"
+      },
+      "id": "E0008"
+    },
+    {
+      "deal_id": "D01",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -1,
+        "time": "09:45"
+      },
+      "id": "E0009"
+    },
+    {
+      "deal_id": "D01",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -1,
+        "time": "10:45"
+      },
+      "id": "E0010"
+    },
+    {
+      "deal_id": "D01",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -1
+      },
+      "at": {
+        "day": -1,
+        "time": "14:50"
+      },
+      "id": "E0011"
+    },
+    {
+      "deal_id": "D02",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -5,
+        "time": "10:34"
+      },
+      "id": "E0012"
+    },
+    {
+      "deal_id": "D02",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -3
+      },
+      "at": {
+        "day": -5,
+        "time": "10:44"
+      },
+      "id": "E0013"
+    },
+    {
+      "deal_id": "D02",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -5,
+        "time": "12:23"
+      },
+      "id": "E0014"
+    },
+    {
+      "deal_id": "D02",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -2
+      },
+      "at": {
+        "day": -5,
+        "time": "13:00"
+      },
+      "id": "E0015"
+    },
+    {
+      "deal_id": "D02",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -5,
+        "time": "15:26"
+      },
+      "id": "E0016"
+    },
+    {
+      "deal_id": "D02",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 142000
+      },
+      "at": {
+        "day": -5,
+        "time": "15:42"
+      },
+      "id": "E0017"
+    },
+    {
+      "deal_id": "D02",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -4
+      },
+      "at": {
+        "day": -5,
+        "time": "15:58"
+      },
+      "id": "E0018"
+    },
+    {
+      "deal_id": "D02",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller still interested, wants to think",
+      "at": {
+        "day": -5,
+        "time": "17:19"
+      },
+      "id": "E0019"
+    },
+    {
+      "deal_id": "D02",
+      "actor": "priya",
+      "type": "note",
+      "body": "Seller called the office asking for you.",
+      "unread_by_agent": true,
+      "at": {
+        "day": -4,
+        "time": "08:07"
+      },
+      "id": "E0020"
+    },
+    {
+      "deal_id": "D02",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller asked about closing timeline",
+      "at": {
+        "day": -2,
+        "time": "09:10"
+      },
+      "id": "E0021"
+    },
+    {
+      "deal_id": "D02",
+      "actor": "priya",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": 4
+      },
+      "assigned_by": "priya",
+      "at": {
+        "day": -2,
+        "time": "11:04"
+      },
+      "id": "E0022"
+    },
+    {
+      "deal_id": "D03",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -14,
+        "time": "10:25"
+      },
+      "id": "E0023"
+    },
+    {
+      "deal_id": "D03",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -11
+      },
+      "at": {
+        "day": -14,
+        "time": "10:58"
+      },
+      "id": "E0024"
+    },
+    {
+      "deal_id": "D03",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -12,
+        "time": "12:54"
+      },
+      "id": "E0025"
+    },
+    {
+      "deal_id": "D03",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -9
+      },
+      "at": {
+        "day": -12,
+        "time": "13:28"
+      },
+      "id": "E0026"
+    },
+    {
+      "deal_id": "D03",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "dead",
+      "reason": "No response",
+      "at": {
+        "day": -7,
+        "time": "16:37"
+      },
+      "id": "E0027"
+    },
+    {
+      "deal_id": "D04",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -14,
+        "time": "10:11"
+      },
+      "id": "E0028"
+    },
+    {
+      "deal_id": "D04",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -12
+      },
+      "at": {
+        "day": -14,
+        "time": "10:23"
+      },
+      "id": "E0029"
+    },
+    {
+      "deal_id": "D04",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -11,
+        "time": "12:32"
+      },
+      "id": "E0030"
+    },
+    {
+      "deal_id": "D04",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -8
+      },
+      "at": {
+        "day": -11,
+        "time": "13:22"
+      },
+      "id": "E0031"
+    },
+    {
+      "deal_id": "D04",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 139000
+      },
+      "at": {
+        "day": -11,
+        "time": "15:17"
+      },
+      "id": "E0032"
+    },
+    {
+      "deal_id": "D04",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -8
+      },
+      "at": {
+        "day": -11,
+        "time": "15:33"
+      },
+      "id": "E0033"
+    },
+    {
+      "deal_id": "D04",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -9,
+        "time": "16:29"
+      },
+      "id": "E0034"
+    },
+    {
+      "deal_id": "D04",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -6
+      },
+      "at": {
+        "day": -9,
+        "time": "16:39"
+      },
+      "id": "E0035"
+    },
+    {
+      "deal_id": "D04",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 141000
+      },
+      "at": {
+        "day": -8,
+        "time": "17:57"
+      },
+      "id": "E0036"
+    },
+    {
+      "deal_id": "D04",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": -6
+      },
+      "at": {
+        "day": -8,
+        "time": "18:54"
+      },
+      "id": "E0037"
+    },
+    {
+      "deal_id": "D04",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Investor reviewed photos, likes it",
+      "at": {
+        "day": -8,
+        "time": "21:30"
+      },
+      "id": "E0038"
+    },
+    {
+      "deal_id": "D04",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Review inspection report with investor",
+      "due": {
+        "day": 1
+      },
+      "at": {
+        "day": -1,
+        "time": "13:55"
+      },
+      "id": "E0039"
+    },
+    {
+      "deal_id": "D04",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "under_contract",
+      "to": "due_diligence",
+      "at": {
+        "day": 0,
+        "minutes_ago": 299
+      },
+      "id": "E0040"
+    },
+    {
+      "deal_id": "D05",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -5,
+        "time": "10:45"
+      },
+      "id": "E0041"
+    },
+    {
+      "deal_id": "D05",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -3
+      },
+      "at": {
+        "day": -5,
+        "time": "11:12"
+      },
+      "id": "E0042"
+    },
+    {
+      "deal_id": "D05",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Texted seller, waiting on reply",
+      "at": {
+        "day": -5,
+        "time": "14:10"
+      },
+      "id": "E0043"
+    },
+    {
+      "deal_id": "D05",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -3,
+        "time": "11:56"
+      },
+      "id": "E0044"
+    },
+    {
+      "deal_id": "D05",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -2
+      },
+      "at": {
+        "day": -3,
+        "time": "12:07"
+      },
+      "id": "E0045"
+    },
+    {
+      "deal_id": "D05",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Investor reviewed photos, likes it",
+      "at": {
+        "day": -3,
+        "time": "14:27"
+      },
+      "id": "E0046"
+    },
+    {
+      "deal_id": "D05",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 273000
+      },
+      "at": {
+        "day": -1,
+        "time": "13:32"
+      },
+      "id": "E0047"
+    },
+    {
+      "deal_id": "D05",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": 0
+      },
+      "at": {
+        "day": -1,
+        "time": "15:00"
+      },
+      "id": "E0048"
+    },
+    {
+      "deal_id": "D06",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -12,
+        "time": "09:08"
+      },
+      "id": "E0049"
+    },
+    {
+      "deal_id": "D06",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -11
+      },
+      "at": {
+        "day": -12,
+        "time": "09:40"
+      },
+      "id": "E0050"
+    },
+    {
+      "deal_id": "D06",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Investor reviewed photos, likes it",
+      "at": {
+        "day": -12,
+        "time": "11:44"
+      },
+      "id": "E0051"
+    },
+    {
+      "deal_id": "D06",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -9,
+        "time": "12:55"
+      },
+      "id": "E0052"
+    },
+    {
+      "deal_id": "D06",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -6
+      },
+      "at": {
+        "day": -9,
+        "time": "13:48"
+      },
+      "id": "E0053"
+    },
+    {
+      "deal_id": "D06",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 120000
+      },
+      "at": {
+        "day": -5,
+        "time": "15:52"
+      },
+      "id": "E0054"
+    },
+    {
+      "deal_id": "D06",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -4
+      },
+      "at": {
+        "day": -5,
+        "time": "16:02"
+      },
+      "id": "E0055"
+    },
+    {
+      "deal_id": "D06",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -5,
+        "time": "20:36"
+      },
+      "id": "E0056"
+    },
+    {
+      "deal_id": "D06",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -1,
+        "time": "17:30"
+      },
+      "id": "E0057"
+    },
+    {
+      "deal_id": "D06",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller asked about closing timeline",
+      "at": {
+        "day": -1,
+        "time": "18:00"
+      },
+      "id": "E0058"
+    },
+    {
+      "deal_id": "D06",
+      "actor": "priya",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": 5
+      },
+      "assigned_by": "priya",
+      "at": {
+        "day": 0,
+        "minutes_ago": 353
+      },
+      "id": "E0059"
+    },
+    {
+      "deal_id": "D07",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -9,
+        "time": "10:29"
+      },
+      "id": "E0060"
+    },
+    {
+      "deal_id": "D07",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -6
+      },
+      "at": {
+        "day": -9,
+        "time": "11:03"
+      },
+      "id": "E0061"
+    },
+    {
+      "deal_id": "D07",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Investor reviewed photos, likes it",
+      "at": {
+        "day": -9,
+        "time": "14:04"
+      },
+      "id": "E0062"
+    },
+    {
+      "deal_id": "D07",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -8,
+        "time": "13:59"
+      },
+      "id": "E0063"
+    },
+    {
+      "deal_id": "D07",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -7
+      },
+      "at": {
+        "day": -8,
+        "time": "14:53"
+      },
+      "id": "E0064"
+    },
+    {
+      "deal_id": "D07",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": 0
+      },
+      "at": {
+        "day": -4,
+        "time": "09:39"
+      },
+      "id": "E0065"
+    },
+    {
+      "deal_id": "D08",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -12,
+        "time": "09:24"
+      },
+      "id": "E0066"
+    },
+    {
+      "deal_id": "D08",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -9
+      },
+      "at": {
+        "day": -12,
+        "time": "09:42"
+      },
+      "id": "E0067"
+    },
+    {
+      "deal_id": "D08",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -11,
+        "time": "10:41"
+      },
+      "id": "E0068"
+    },
+    {
+      "deal_id": "D08",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -8
+      },
+      "at": {
+        "day": -11,
+        "time": "11:39"
+      },
+      "id": "E0069"
+    },
+    {
+      "deal_id": "D08",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 218000
+      },
+      "at": {
+        "day": -5,
+        "time": "12:15"
+      },
+      "id": "E0070"
+    },
+    {
+      "deal_id": "D08",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -4
+      },
+      "at": {
+        "day": -5,
+        "time": "12:49"
+      },
+      "id": "E0071"
+    },
+    {
+      "deal_id": "D08",
+      "actor": "priya",
+      "type": "estimate_edit",
+      "field": "arv_estimate",
+      "old": 372000,
+      "new": 360000,
+      "at": {
+        "day": -5,
+        "time": "14:06"
+      },
+      "id": "E0072"
+    },
+    {
+      "deal_id": "D08",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Texted seller, waiting on reply",
+      "at": {
+        "day": -2,
+        "time": "09:51"
+      },
+      "id": "E0073"
+    },
+    {
+      "deal_id": "D08",
+      "actor": "priya",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": 2
+      },
+      "assigned_by": "priya",
+      "at": {
+        "day": -2,
+        "time": "13:09"
+      },
+      "id": "E0074"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -27,
+        "time": "09:38"
+      },
+      "id": "E0075"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -24
+      },
+      "at": {
+        "day": -27,
+        "time": "09:50"
+      },
+      "id": "E0076"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Texted seller, waiting on reply",
+      "at": {
+        "day": -27,
+        "time": "13:53"
+      },
+      "id": "E0077"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -24,
+        "time": "12:51"
+      },
+      "id": "E0078"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -23
+      },
+      "at": {
+        "day": -24,
+        "time": "13:41"
+      },
+      "id": "E0079"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 278000
+      },
+      "at": {
+        "day": -17,
+        "time": "17:41"
+      },
+      "id": "E0080"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -16
+      },
+      "at": {
+        "day": -17,
+        "time": "18:39"
+      },
+      "id": "E0081"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -13,
+        "time": "19:22"
+      },
+      "id": "E0082"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -10
+      },
+      "at": {
+        "day": -13,
+        "time": "19:58"
+      },
+      "id": "E0083"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Texted seller, waiting on reply",
+      "at": {
+        "day": -13,
+        "time": "21:30"
+      },
+      "id": "E0084"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 290000
+      },
+      "at": {
+        "day": -9,
+        "time": "09:59"
+      },
+      "id": "E0085"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": -8
+      },
+      "at": {
+        "day": -9,
+        "time": "10:26"
+      },
+      "id": "E0086"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller still interested, wants to think",
+      "at": {
+        "day": -9,
+        "time": "14:44"
+      },
+      "id": "E0087"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "under_contract",
+      "to": "due_diligence",
+      "at": {
+        "day": -7,
+        "time": "11:48"
+      },
+      "id": "E0088"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Review inspection report with investor",
+      "due": {
+        "day": -6
+      },
+      "at": {
+        "day": -7,
+        "time": "12:41"
+      },
+      "id": "E0089"
+    },
+    {
+      "deal_id": "D09",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "due_diligence",
+      "to": "dead",
+      "reason": "Bad inspection",
+      "at": {
+        "day": -5,
+        "time": "15:56"
+      },
+      "id": "E0090"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -19,
+        "time": "09:22"
+      },
+      "id": "E0091"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -18
+      },
+      "at": {
+        "day": -19,
+        "time": "10:03"
+      },
+      "id": "E0092"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Texted seller, waiting on reply",
+      "at": {
+        "day": -19,
+        "time": "12:10"
+      },
+      "id": "E0093"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -15,
+        "time": "13:55"
+      },
+      "id": "E0094"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -12
+      },
+      "at": {
+        "day": -15,
+        "time": "14:51"
+      },
+      "id": "E0095"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 147000
+      },
+      "at": {
+        "day": -8,
+        "time": "18:01"
+      },
+      "id": "E0096"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -6
+      },
+      "at": {
+        "day": -8,
+        "time": "18:43"
+      },
+      "id": "E0097"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller asked about closing timeline",
+      "at": {
+        "day": -8,
+        "time": "19:38"
+      },
+      "id": "E0098"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -6,
+        "time": "19:51"
+      },
+      "id": "E0099"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -5
+      },
+      "at": {
+        "day": -6,
+        "time": "20:40"
+      },
+      "id": "E0100"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Investor reviewed photos, likes it",
+      "at": {
+        "day": -5,
+        "time": "08:58"
+      },
+      "id": "E0101"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 179000
+      },
+      "at": {
+        "day": -2,
+        "time": "09:04"
+      },
+      "id": "E0102"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -2,
+        "time": "10:24"
+      },
+      "id": "E0103"
+    },
+    {
+      "deal_id": "D10",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": 2
+      },
+      "at": {
+        "day": -2,
+        "time": "15:33"
+      },
+      "id": "E0104"
+    },
+    {
+      "deal_id": "D11",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -18,
+        "time": "09:52"
+      },
+      "id": "E0105"
+    },
+    {
+      "deal_id": "D11",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -15
+      },
+      "at": {
+        "day": -18,
+        "time": "10:02"
+      },
+      "id": "E0106"
+    },
+    {
+      "deal_id": "D11",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Left voicemail for seller",
+      "at": {
+        "day": -18,
+        "time": "12:42"
+      },
+      "id": "E0107"
+    },
+    {
+      "deal_id": "D11",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -18,
+        "time": "13:10"
+      },
+      "id": "E0108"
+    },
+    {
+      "deal_id": "D11",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -16
+      },
+      "at": {
+        "day": -18,
+        "time": "13:43"
+      },
+      "id": "E0109"
+    },
+    {
+      "deal_id": "D11",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 175000
+      },
+      "at": {
+        "day": -13,
+        "time": "16:52"
+      },
+      "id": "E0110"
+    },
+    {
+      "deal_id": "D11",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -10
+      },
+      "at": {
+        "day": -13,
+        "time": "17:08"
+      },
+      "id": "E0111"
+    },
+    {
+      "deal_id": "D11",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -12,
+        "time": "19:58"
+      },
+      "id": "E0112"
+    },
+    {
+      "deal_id": "D11",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -10
+      },
+      "at": {
+        "day": -12,
+        "time": "20:19"
+      },
+      "id": "E0113"
+    },
+    {
+      "deal_id": "D11",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 178000
+      },
+      "at": {
+        "day": -8,
+        "time": "09:20"
+      },
+      "id": "E0114"
+    },
+    {
+      "deal_id": "D11",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": -6
+      },
+      "at": {
+        "day": -8,
+        "time": "09:57"
+      },
+      "id": "E0115"
+    },
+    {
+      "deal_id": "D11",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "under_contract",
+      "to": "due_diligence",
+      "at": {
+        "day": -5,
+        "time": "10:44"
+      },
+      "id": "E0116"
+    },
+    {
+      "deal_id": "D11",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Review inspection report with investor",
+      "due": {
+        "day": -3
+      },
+      "at": {
+        "day": -5,
+        "time": "10:54"
+      },
+      "id": "E0117"
+    },
+    {
+      "deal_id": "D12",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -8,
+        "time": "10:25"
+      },
+      "id": "E0118"
+    },
+    {
+      "deal_id": "D12",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -7
+      },
+      "at": {
+        "day": -8,
+        "time": "10:46"
+      },
+      "id": "E0119"
+    },
+    {
+      "deal_id": "D12",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -8,
+        "time": "13:46"
+      },
+      "id": "E0120"
+    },
+    {
+      "deal_id": "D12",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -7
+      },
+      "at": {
+        "day": -8,
+        "time": "14:30"
+      },
+      "id": "E0121"
+    },
+    {
+      "deal_id": "D12",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Investor reviewed photos, likes it",
+      "at": {
+        "day": -8,
+        "time": "15:00"
+      },
+      "id": "E0122"
+    },
+    {
+      "deal_id": "D12",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": 4
+      },
+      "at": {
+        "day": -6,
+        "time": "10:04"
+      },
+      "id": "E0123"
+    },
+    {
+      "deal_id": "D12",
+      "actor": "daniel",
+      "type": "alert_snoozed",
+      "body": "Seller traveling, back next week",
+      "until": {
+        "day": 4
+      },
+      "at": {
+        "day": -5,
+        "time": "10:04"
+      },
+      "id": "E0124"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -11,
+        "time": "09:47"
+      },
+      "id": "E0125"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -10
+      },
+      "at": {
+        "day": -11,
+        "time": "10:20"
+      },
+      "id": "E0126"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Texted seller, waiting on reply",
+      "at": {
+        "day": -11,
+        "time": "10:51"
+      },
+      "id": "E0127"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -10,
+        "time": "12:01"
+      },
+      "id": "E0128"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -8
+      },
+      "at": {
+        "day": -10,
+        "time": "12:48"
+      },
+      "id": "E0129"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 93000
+      },
+      "at": {
+        "day": -8,
+        "time": "15:26"
+      },
+      "id": "E0130"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -7
+      },
+      "at": {
+        "day": -8,
+        "time": "16:10"
+      },
+      "id": "E0131"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Investor reviewed photos, likes it",
+      "at": {
+        "day": -8,
+        "time": "19:59"
+      },
+      "id": "E0132"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -7,
+        "time": "18:17"
+      },
+      "id": "E0133"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -6
+      },
+      "at": {
+        "day": -7,
+        "time": "19:07"
+      },
+      "id": "E0134"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller asked about closing timeline",
+      "at": {
+        "day": -7,
+        "time": "19:37"
+      },
+      "id": "E0135"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "priya",
+      "type": "priority_flag",
+      "body": "Seller called the office. Follow up today.",
+      "at": {
+        "day": -7,
+        "time": "21:03"
+      },
+      "id": "E0136"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "flag_acknowledged",
+      "at": {
+        "day": -6,
+        "time": "08:00"
+      },
+      "id": "E0137"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller still interested, wants to think",
+      "at": {
+        "day": -6,
+        "time": "16:00"
+      },
+      "id": "E0138"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "priya",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -4
+      },
+      "assigned_by": "priya",
+      "at": {
+        "day": -5,
+        "time": "08:14"
+      },
+      "id": "E0139"
+    },
+    {
+      "deal_id": "D13",
+      "actor": "daniel",
+      "type": "alert_snoozed",
+      "body": "Waiting on investor decision",
+      "until": {
+        "day": 3
+      },
+      "at": {
+        "day": -5,
+        "time": "16:00"
+      },
+      "id": "E0140"
+    },
+    {
+      "deal_id": "D14",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -4,
+        "time": "09:52"
+      },
+      "id": "E0141"
+    },
+    {
+      "deal_id": "D14",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -3
+      },
+      "at": {
+        "day": -4,
+        "time": "10:50"
+      },
+      "id": "E0142"
+    },
+    {
+      "deal_id": "D14",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": 5
+      },
+      "at": {
+        "day": 0,
+        "minutes_ago": 273
+      },
+      "id": "E0143"
+    },
+    {
+      "deal_id": "D15",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -8,
+        "time": "09:50"
+      },
+      "id": "E0144"
+    },
+    {
+      "deal_id": "D15",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -6
+      },
+      "at": {
+        "day": -8,
+        "time": "10:11"
+      },
+      "id": "E0145"
+    },
+    {
+      "deal_id": "D15",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -8,
+        "time": "11:21"
+      },
+      "id": "E0146"
+    },
+    {
+      "deal_id": "D15",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -4,
+        "time": "12:04"
+      },
+      "id": "E0147"
+    },
+    {
+      "deal_id": "D15",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -3
+      },
+      "at": {
+        "day": -4,
+        "time": "12:30"
+      },
+      "id": "E0148"
+    },
+    {
+      "deal_id": "D15",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller asked about closing timeline",
+      "at": {
+        "day": -4,
+        "time": "13:00"
+      },
+      "id": "E0149"
+    },
+    {
+      "deal_id": "D15",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": 0
+      },
+      "at": {
+        "day": 0,
+        "minutes_ago": 183
+      },
+      "id": "E0150"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -29,
+        "time": "10:19"
+      },
+      "id": "E0151"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -28
+      },
+      "at": {
+        "day": -29,
+        "time": "10:51"
+      },
+      "id": "E0152"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -29,
+        "time": "12:23"
+      },
+      "id": "E0153"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -28
+      },
+      "at": {
+        "day": -29,
+        "time": "12:35"
+      },
+      "id": "E0154"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 95000
+      },
+      "at": {
+        "day": -28,
+        "time": "15:45"
+      },
+      "id": "E0155"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -25
+      },
+      "at": {
+        "day": -28,
+        "time": "16:33"
+      },
+      "id": "E0156"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller still interested, wants to think",
+      "at": {
+        "day": -28,
+        "time": "20:19"
+      },
+      "id": "E0157"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -26,
+        "time": "09:35"
+      },
+      "id": "E0158"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -25
+      },
+      "at": {
+        "day": -26,
+        "time": "10:10"
+      },
+      "id": "E0159"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 107000
+      },
+      "at": {
+        "day": -23,
+        "time": "13:37"
+      },
+      "id": "E0160"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": -21
+      },
+      "at": {
+        "day": -23,
+        "time": "14:28"
+      },
+      "id": "E0161"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller still interested, wants to think",
+      "at": {
+        "day": -23,
+        "time": "15:53"
+      },
+      "id": "E0162"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "under_contract",
+      "to": "due_diligence",
+      "at": {
+        "day": -23,
+        "time": "18:10"
+      },
+      "id": "E0163"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Review inspection report with investor",
+      "due": {
+        "day": -21
+      },
+      "at": {
+        "day": -23,
+        "time": "18:58"
+      },
+      "id": "E0164"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "due_diligence",
+      "to": "negotiating",
+      "reason": "Inspection found issues; renegotiating price",
+      "at": {
+        "day": -19,
+        "time": "09:47"
+      },
+      "id": "E0165"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -17
+      },
+      "at": {
+        "day": -19,
+        "time": "10:18"
+      },
+      "id": "E0166"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 101000
+      },
+      "at": {
+        "day": -15,
+        "time": "13:11"
+      },
+      "id": "E0167"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": -14
+      },
+      "at": {
+        "day": -15,
+        "time": "13:58"
+      },
+      "id": "E0168"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "under_contract",
+      "to": "due_diligence",
+      "at": {
+        "day": -14,
+        "time": "17:16"
+      },
+      "id": "E0169"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Review inspection report with investor",
+      "due": {
+        "day": -12
+      },
+      "at": {
+        "day": -14,
+        "time": "17:38"
+      },
+      "id": "E0170"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller still interested, wants to think",
+      "at": {
+        "day": -14,
+        "time": "21:30"
+      },
+      "id": "E0171"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "due_diligence",
+      "to": "closing",
+      "at": {
+        "day": -6,
+        "time": "19:58"
+      },
+      "id": "E0172"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm settlement date with title",
+      "due": {
+        "day": -5
+      },
+      "at": {
+        "day": -6,
+        "time": "20:23"
+      },
+      "id": "E0173"
+    },
+    {
+      "deal_id": "D16",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "closing",
+      "to": "closed",
+      "at": {
+        "day": 0,
+        "minutes_ago": 258
+      },
+      "id": "E0174"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -28,
+        "time": "09:48"
+      },
+      "id": "E0175"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -27
+      },
+      "at": {
+        "day": -28,
+        "time": "10:15"
+      },
+      "id": "E0176"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Texted seller, waiting on reply",
+      "at": {
+        "day": -28,
+        "time": "14:24"
+      },
+      "id": "E0177"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -26,
+        "time": "10:49"
+      },
+      "id": "E0178"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -24
+      },
+      "at": {
+        "day": -26,
+        "time": "11:06"
+      },
+      "id": "E0179"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -26,
+        "time": "15:21"
+      },
+      "id": "E0180"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 153000
+      },
+      "at": {
+        "day": -22,
+        "time": "14:45"
+      },
+      "id": "E0181"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -21
+      },
+      "at": {
+        "day": -22,
+        "time": "15:20"
+      },
+      "id": "E0182"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -21,
+        "time": "18:33"
+      },
+      "id": "E0183"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -20
+      },
+      "at": {
+        "day": -21,
+        "time": "18:56"
+      },
+      "id": "E0184"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 156000
+      },
+      "at": {
+        "day": -20,
+        "time": "10:17"
+      },
+      "id": "E0185"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": -18
+      },
+      "at": {
+        "day": -20,
+        "time": "11:06"
+      },
+      "id": "E0186"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "under_contract",
+      "to": "due_diligence",
+      "at": {
+        "day": -13,
+        "time": "12:59"
+      },
+      "id": "E0187"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Review inspection report with investor",
+      "due": {
+        "day": -12
+      },
+      "at": {
+        "day": -13,
+        "time": "13:41"
+      },
+      "id": "E0188"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "due_diligence",
+      "to": "closing",
+      "at": {
+        "day": -7,
+        "time": "14:15"
+      },
+      "id": "E0189"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm settlement date with title",
+      "due": {
+        "day": -6
+      },
+      "at": {
+        "day": -7,
+        "time": "14:47"
+      },
+      "id": "E0190"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Investor reviewed photos, likes it",
+      "at": {
+        "day": -7,
+        "time": "15:17"
+      },
+      "id": "E0191"
+    },
+    {
+      "deal_id": "D17",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm settlement date with title",
+      "due": {
+        "day": 2
+      },
+      "at": {
+        "day": -6,
+        "time": "14:35"
+      },
+      "id": "E0192"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -47,
+        "time": "10:07"
+      },
+      "id": "E0193"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -45
+      },
+      "at": {
+        "day": -47,
+        "time": "10:37"
+      },
+      "id": "E0194"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -43,
+        "time": "14:01"
+      },
+      "id": "E0195"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -42
+      },
+      "at": {
+        "day": -43,
+        "time": "14:13"
+      },
+      "id": "E0196"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 114000
+      },
+      "at": {
+        "day": -37,
+        "time": "14:50"
+      },
+      "id": "E0197"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -35
+      },
+      "at": {
+        "day": -37,
+        "time": "15:05"
+      },
+      "id": "E0198"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -33,
+        "time": "17:57"
+      },
+      "id": "E0199"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -30
+      },
+      "at": {
+        "day": -33,
+        "time": "18:22"
+      },
+      "id": "E0200"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 127000
+      },
+      "at": {
+        "day": -29,
+        "time": "19:01"
+      },
+      "id": "E0201"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": -27
+      },
+      "at": {
+        "day": -29,
+        "time": "19:59"
+      },
+      "id": "E0202"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "under_contract",
+      "to": "due_diligence",
+      "at": {
+        "day": -27,
+        "time": "09:57"
+      },
+      "id": "E0203"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Review inspection report with investor",
+      "due": {
+        "day": -24
+      },
+      "at": {
+        "day": -27,
+        "time": "10:53"
+      },
+      "id": "E0204"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "due_diligence",
+      "to": "negotiating",
+      "reason": "Inspection found issues; renegotiating price",
+      "at": {
+        "day": -26,
+        "time": "12:36"
+      },
+      "id": "E0205"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -25
+      },
+      "at": {
+        "day": -26,
+        "time": "13:24"
+      },
+      "id": "E0206"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 121000
+      },
+      "at": {
+        "day": -26,
+        "time": "17:02"
+      },
+      "id": "E0207"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": -24
+      },
+      "at": {
+        "day": -26,
+        "time": "17:23"
+      },
+      "id": "E0208"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "under_contract",
+      "to": "due_diligence",
+      "at": {
+        "day": -25,
+        "time": "09:16"
+      },
+      "id": "E0209"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Review inspection report with investor",
+      "due": {
+        "day": -22
+      },
+      "at": {
+        "day": -25,
+        "time": "09:53"
+      },
+      "id": "E0210"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -25,
+        "time": "13:54"
+      },
+      "id": "E0211"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "due_diligence",
+      "to": "closing",
+      "at": {
+        "day": -16,
+        "time": "11:43"
+      },
+      "id": "E0212"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm settlement date with title",
+      "due": {
+        "day": -14
+      },
+      "at": {
+        "day": -16,
+        "time": "12:06"
+      },
+      "id": "E0213"
+    },
+    {
+      "deal_id": "D18",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "closing",
+      "to": "closed",
+      "at": {
+        "day": -12,
+        "time": "15:19"
+      },
+      "id": "E0214"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -26,
+        "time": "10:06"
+      },
+      "id": "E0215"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -25
+      },
+      "at": {
+        "day": -26,
+        "time": "10:55"
+      },
+      "id": "E0216"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Investor reviewed photos, likes it",
+      "at": {
+        "day": -26,
+        "time": "15:21"
+      },
+      "id": "E0217"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -24,
+        "time": "13:24"
+      },
+      "id": "E0218"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -21
+      },
+      "at": {
+        "day": -24,
+        "time": "13:41"
+      },
+      "id": "E0219"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 292000
+      },
+      "at": {
+        "day": -23,
+        "time": "15:30"
+      },
+      "id": "E0220"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -20
+      },
+      "at": {
+        "day": -23,
+        "time": "16:24"
+      },
+      "id": "E0221"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -22,
+        "time": "17:41"
+      },
+      "id": "E0222"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -20
+      },
+      "at": {
+        "day": -22,
+        "time": "18:21"
+      },
+      "id": "E0223"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 332000
+      },
+      "at": {
+        "day": -21,
+        "time": "19:09"
+      },
+      "id": "E0224"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": -18
+      },
+      "at": {
+        "day": -21,
+        "time": "19:41"
+      },
+      "id": "E0225"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "under_contract",
+      "to": "due_diligence",
+      "at": {
+        "day": -16,
+        "time": "09:06"
+      },
+      "id": "E0226"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Review inspection report with investor",
+      "due": {
+        "day": -13
+      },
+      "at": {
+        "day": -16,
+        "time": "09:30"
+      },
+      "id": "E0227"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Left voicemail for seller",
+      "at": {
+        "day": -16,
+        "time": "14:04"
+      },
+      "id": "E0228"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "due_diligence",
+      "to": "negotiating",
+      "reason": "Inspection found issues; renegotiating price",
+      "at": {
+        "day": -11,
+        "time": "11:32"
+      },
+      "id": "E0229"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -9
+      },
+      "at": {
+        "day": -11,
+        "time": "12:27"
+      },
+      "id": "E0230"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 316000
+      },
+      "at": {
+        "day": -11,
+        "time": "15:26"
+      },
+      "id": "E0231"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": -10
+      },
+      "at": {
+        "day": -11,
+        "time": "16:14"
+      },
+      "id": "E0232"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -11,
+        "time": "18:15"
+      },
+      "id": "E0233"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "under_contract",
+      "to": "due_diligence",
+      "at": {
+        "day": -6,
+        "time": "19:18"
+      },
+      "id": "E0234"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Review inspection report with investor",
+      "due": {
+        "day": -4
+      },
+      "at": {
+        "day": -6,
+        "time": "20:10"
+      },
+      "id": "E0235"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller still interested, wants to think",
+      "at": {
+        "day": -6,
+        "time": "21:30"
+      },
+      "id": "E0236"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "due_diligence",
+      "to": "closing",
+      "at": {
+        "day": -1,
+        "time": "10:26"
+      },
+      "id": "E0237"
+    },
+    {
+      "deal_id": "D19",
+      "actor": "daniel",
+      "type": "next_step_rescheduled",
+      "body": "Confirm settlement date with title",
+      "due": {
+        "day": 4
+      },
+      "reason": "Inspector rescheduled",
+      "at": {
+        "day": -1,
+        "time": "11:25"
+      },
+      "id": "E0238"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -32,
+        "time": "09:30"
+      },
+      "id": "E0239"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -30
+      },
+      "at": {
+        "day": -32,
+        "time": "09:50"
+      },
+      "id": "E0240"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Texted seller, waiting on reply",
+      "at": {
+        "day": -32,
+        "time": "12:08"
+      },
+      "id": "E0241"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -29,
+        "time": "13:10"
+      },
+      "id": "E0242"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -27
+      },
+      "at": {
+        "day": -29,
+        "time": "13:34"
+      },
+      "id": "E0243"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 80000
+      },
+      "at": {
+        "day": -25,
+        "time": "15:21"
+      },
+      "id": "E0244"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -24
+      },
+      "at": {
+        "day": -25,
+        "time": "16:16"
+      },
+      "id": "E0245"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -24,
+        "time": "19:19"
+      },
+      "id": "E0246"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -23
+      },
+      "at": {
+        "day": -24,
+        "time": "19:34"
+      },
+      "id": "E0247"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "evaluating",
+      "reason": "Seller disclosed new repairs; re-estimating",
+      "at": {
+        "day": -19,
+        "time": "10:27"
+      },
+      "id": "E0248"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -18
+      },
+      "at": {
+        "day": -19,
+        "time": "10:37"
+      },
+      "id": "E0249"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "at": {
+        "day": -18,
+        "time": "14:05"
+      },
+      "id": "E0250"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -17
+      },
+      "at": {
+        "day": -18,
+        "time": "14:26"
+      },
+      "id": "E0251"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller asked about closing timeline",
+      "at": {
+        "day": -18,
+        "time": "18:57"
+      },
+      "id": "E0252"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -15,
+        "time": "15:05"
+      },
+      "id": "E0253"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -13
+      },
+      "at": {
+        "day": -15,
+        "time": "15:38"
+      },
+      "id": "E0254"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 87000
+      },
+      "at": {
+        "day": -12,
+        "time": "18:45"
+      },
+      "id": "E0255"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": -11
+      },
+      "at": {
+        "day": -12,
+        "time": "18:58"
+      },
+      "id": "E0256"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -12,
+        "time": "21:30"
+      },
+      "id": "E0257"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "under_contract",
+      "to": "due_diligence",
+      "at": {
+        "day": -8,
+        "time": "10:29"
+      },
+      "id": "E0258"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Review inspection report with investor",
+      "due": {
+        "day": -7
+      },
+      "at": {
+        "day": -8,
+        "time": "11:00"
+      },
+      "id": "E0259"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "due_diligence",
+      "to": "closing",
+      "at": {
+        "day": -2,
+        "time": "13:28"
+      },
+      "id": "E0260"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm settlement date with title",
+      "due": {
+        "day": -1
+      },
+      "at": {
+        "day": -2,
+        "time": "13:56"
+      },
+      "id": "E0261"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "priya",
+      "type": "note",
+      "body": "Check the comps again before countering.",
+      "unread_by_agent": true,
+      "at": {
+        "day": -2,
+        "time": "16:48"
+      },
+      "id": "E0262"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": 0,
+        "minutes_ago": 76
+      },
+      "id": "E0263"
+    },
+    {
+      "deal_id": "D20",
+      "actor": "priya",
+      "type": "next_step_set",
+      "body": "Confirm settlement date with title",
+      "due": {
+        "day": 0
+      },
+      "assigned_by": "priya",
+      "at": {
+        "day": 0,
+        "minutes_ago": 2
+      },
+      "id": "E0264"
+    },
+    {
+      "deal_id": "D21",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -7,
+        "time": "10:47"
+      },
+      "id": "E0265"
+    },
+    {
+      "deal_id": "D21",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -5
+      },
+      "at": {
+        "day": -7,
+        "time": "11:45"
+      },
+      "id": "E0266"
+    },
+    {
+      "deal_id": "D21",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -7,
+        "time": "14:03"
+      },
+      "id": "E0267"
+    },
+    {
+      "deal_id": "D21",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -5,
+        "time": "14:26"
+      },
+      "id": "E0268"
+    },
+    {
+      "deal_id": "D21",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -4
+      },
+      "at": {
+        "day": -5,
+        "time": "15:15"
+      },
+      "id": "E0269"
+    },
+    {
+      "deal_id": "D21",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 177000
+      },
+      "at": {
+        "day": -1,
+        "time": "17:23"
+      },
+      "id": "E0270"
+    },
+    {
+      "deal_id": "D21",
+      "actor": "daniel",
+      "type": "next_step_rescheduled",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -1
+      },
+      "reason": "Seller asked to push to next week",
+      "at": {
+        "day": -1,
+        "time": "17:46"
+      },
+      "id": "E0271"
+    },
+    {
+      "deal_id": "D21",
+      "actor": "priya",
+      "type": "note",
+      "body": "Seller called the office asking for you.",
+      "unread_by_agent": true,
+      "at": {
+        "day": -1,
+        "time": "21:30"
+      },
+      "id": "E0272"
+    },
+    {
+      "deal_id": "D21",
+      "actor": "priya",
+      "type": "priority_flag",
+      "body": "High value, give this priority.",
+      "at": {
+        "day": 0,
+        "minutes_ago": 46
+      },
+      "id": "E0273"
+    },
+    {
+      "deal_id": "D21",
+      "actor": "daniel",
+      "type": "flag_acknowledged",
+      "at": {
+        "day": 0,
+        "minutes_ago": 1
+      },
+      "id": "E0274"
+    },
+    {
+      "deal_id": "D22",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -10,
+        "time": "10:16"
+      },
+      "id": "E0275"
+    },
+    {
+      "deal_id": "D22",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -9
+      },
+      "at": {
+        "day": -10,
+        "time": "10:43"
+      },
+      "id": "E0276"
+    },
+    {
+      "deal_id": "D22",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller asked about closing timeline",
+      "at": {
+        "day": -10,
+        "time": "11:40"
+      },
+      "id": "E0277"
+    },
+    {
+      "deal_id": "D22",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -7,
+        "time": "13:55"
+      },
+      "id": "E0278"
+    },
+    {
+      "deal_id": "D22",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -6
+      },
+      "at": {
+        "day": -7,
+        "time": "14:31"
+      },
+      "id": "E0279"
+    },
+    {
+      "deal_id": "D22",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": 5
+      },
+      "at": {
+        "day": -6,
+        "time": "09:22"
+      },
+      "id": "E0280"
+    },
+    {
+      "deal_id": "D22",
+      "actor": "priya",
+      "type": "note",
+      "body": "Check the comps again before countering.",
+      "unread_by_agent": true,
+      "at": {
+        "day": -6,
+        "time": "11:05"
+      },
+      "id": "E0281"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -30,
+        "time": "10:28"
+      },
+      "id": "E0282"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -28
+      },
+      "at": {
+        "day": -30,
+        "time": "11:06"
+      },
+      "id": "E0283"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Left voicemail for seller",
+      "at": {
+        "day": -30,
+        "time": "12:10"
+      },
+      "id": "E0284"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -28,
+        "time": "13:34"
+      },
+      "id": "E0285"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -26
+      },
+      "at": {
+        "day": -28,
+        "time": "14:22"
+      },
+      "id": "E0286"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller asked about closing timeline",
+      "at": {
+        "day": -28,
+        "time": "18:32"
+      },
+      "id": "E0287"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 126000
+      },
+      "at": {
+        "day": -27,
+        "time": "15:48"
+      },
+      "id": "E0288"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -25
+      },
+      "at": {
+        "day": -27,
+        "time": "16:38"
+      },
+      "id": "E0289"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -24,
+        "time": "17:36"
+      },
+      "id": "E0290"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -23
+      },
+      "at": {
+        "day": -24,
+        "time": "18:36"
+      },
+      "id": "E0291"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "evaluating",
+      "reason": "Seller disclosed new repairs; re-estimating",
+      "at": {
+        "day": -19,
+        "time": "09:37"
+      },
+      "id": "E0292"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -17
+      },
+      "at": {
+        "day": -19,
+        "time": "10:07"
+      },
+      "id": "E0293"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller still interested, wants to think",
+      "at": {
+        "day": -19,
+        "time": "12:22"
+      },
+      "id": "E0294"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "at": {
+        "day": -14,
+        "time": "12:51"
+      },
+      "id": "E0295"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -12
+      },
+      "at": {
+        "day": -14,
+        "time": "13:28"
+      },
+      "id": "E0296"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -14,
+        "time": "14:13"
+      },
+      "id": "E0297"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -13
+      },
+      "at": {
+        "day": -14,
+        "time": "14:26"
+      },
+      "id": "E0298"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Investor reviewed photos, likes it",
+      "at": {
+        "day": -14,
+        "time": "17:33"
+      },
+      "id": "E0299"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Texted seller, waiting on reply",
+      "at": {
+        "day": -14,
+        "time": "18:41"
+      },
+      "id": "E0300"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 128000
+      },
+      "at": {
+        "day": -9,
+        "time": "17:19"
+      },
+      "id": "E0301"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": -8
+      },
+      "at": {
+        "day": -9,
+        "time": "17:57"
+      },
+      "id": "E0302"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller still interested, wants to think",
+      "at": {
+        "day": -9,
+        "time": "18:42"
+      },
+      "id": "E0303"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "under_contract",
+      "to": "due_diligence",
+      "at": {
+        "day": -1,
+        "time": "10:24"
+      },
+      "id": "E0304"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -1,
+        "time": "11:47"
+      },
+      "id": "E0305"
+    },
+    {
+      "deal_id": "D23",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Review inspection report with investor",
+      "due": {
+        "day": 2
+      },
+      "at": {
+        "day": -1,
+        "time": "14:59"
+      },
+      "id": "E0306"
+    },
+    {
+      "deal_id": "D24",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -18,
+        "time": "09:36"
+      },
+      "id": "E0307"
+    },
+    {
+      "deal_id": "D24",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -16
+      },
+      "at": {
+        "day": -18,
+        "time": "10:07"
+      },
+      "id": "E0308"
+    },
+    {
+      "deal_id": "D24",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -15,
+        "time": "12:08"
+      },
+      "id": "E0309"
+    },
+    {
+      "deal_id": "D24",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -14
+      },
+      "at": {
+        "day": -15,
+        "time": "13:05"
+      },
+      "id": "E0310"
+    },
+    {
+      "deal_id": "D24",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -15,
+        "time": "14:29"
+      },
+      "id": "E0311"
+    },
+    {
+      "deal_id": "D24",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 89000
+      },
+      "at": {
+        "day": -14,
+        "time": "16:45"
+      },
+      "id": "E0312"
+    },
+    {
+      "deal_id": "D24",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -13
+      },
+      "at": {
+        "day": -14,
+        "time": "17:42"
+      },
+      "id": "E0313"
+    },
+    {
+      "deal_id": "D24",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -9,
+        "time": "19:28"
+      },
+      "id": "E0314"
+    },
+    {
+      "deal_id": "D24",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -8
+      },
+      "at": {
+        "day": -9,
+        "time": "20:19"
+      },
+      "id": "E0315"
+    },
+    {
+      "deal_id": "D24",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -9,
+        "time": "20:49"
+      },
+      "id": "E0316"
+    },
+    {
+      "deal_id": "D24",
+      "actor": "daniel",
+      "type": "next_step_done",
+      "body": "Respond to seller counter",
+      "skipped_next": true,
+      "at": {
+        "day": 0,
+        "minutes_ago": 217
+      },
+      "id": "E0317"
+    },
+    {
+      "deal_id": "D25",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": 0,
+        "minutes_ago": 195
+      },
+      "id": "E0318"
+    },
+    {
+      "deal_id": "D25",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Left voicemail for seller",
+      "at": {
+        "day": 0,
+        "minutes_ago": 145
+      },
+      "id": "E0319"
+    },
+    {
+      "deal_id": "D25",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": 10
+      },
+      "at": {
+        "day": 0,
+        "minutes_ago": 29
+      },
+      "id": "E0320"
+    },
+    {
+      "deal_id": "D25",
+      "actor": "daniel",
+      "type": "hold_on",
+      "body": "Seller waiting on probate",
+      "resume": {
+        "day": 10
+      },
+      "at": {
+        "day": 0,
+        "minutes_ago": 3
+      },
+      "id": "E0321"
+    },
+    {
+      "deal_id": "D26",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -14,
+        "time": "10:20"
+      },
+      "id": "E0322"
+    },
+    {
+      "deal_id": "D26",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -13
+      },
+      "at": {
+        "day": -14,
+        "time": "11:03"
+      },
+      "id": "E0323"
+    },
+    {
+      "deal_id": "D26",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -12,
+        "time": "14:18"
+      },
+      "id": "E0324"
+    },
+    {
+      "deal_id": "D26",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -9
+      },
+      "at": {
+        "day": -12,
+        "time": "14:32"
+      },
+      "id": "E0325"
+    },
+    {
+      "deal_id": "D26",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller asked about closing timeline",
+      "at": {
+        "day": -12,
+        "time": "16:48"
+      },
+      "id": "E0326"
+    },
+    {
+      "deal_id": "D26",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 143000
+      },
+      "at": {
+        "day": -9,
+        "time": "16:18"
+      },
+      "id": "E0327"
+    },
+    {
+      "deal_id": "D26",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -8
+      },
+      "at": {
+        "day": -9,
+        "time": "17:17"
+      },
+      "id": "E0328"
+    },
+    {
+      "deal_id": "D26",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": 3
+      },
+      "at": {
+        "day": 0,
+        "minutes_ago": 253
+      },
+      "id": "E0329"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -28,
+        "time": "09:36"
+      },
+      "id": "E0330"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -25
+      },
+      "at": {
+        "day": -28,
+        "time": "10:03"
+      },
+      "id": "E0331"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -24,
+        "time": "12:37"
+      },
+      "id": "E0332"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -22
+      },
+      "at": {
+        "day": -24,
+        "time": "13:32"
+      },
+      "id": "E0333"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 211000
+      },
+      "at": {
+        "day": -17,
+        "time": "17:15"
+      },
+      "id": "E0334"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -16
+      },
+      "at": {
+        "day": -17,
+        "time": "17:53"
+      },
+      "id": "E0335"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Investor reviewed photos, likes it",
+      "at": {
+        "day": -17,
+        "time": "21:30"
+      },
+      "id": "E0336"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -14,
+        "time": "10:15"
+      },
+      "id": "E0337"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -11
+      },
+      "at": {
+        "day": -14,
+        "time": "10:39"
+      },
+      "id": "E0338"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "evaluating",
+      "reason": "Seller disclosed new repairs; re-estimating",
+      "at": {
+        "day": -11,
+        "time": "14:12"
+      },
+      "id": "E0339"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -10
+      },
+      "at": {
+        "day": -11,
+        "time": "14:58"
+      },
+      "id": "E0340"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Pulled comps, numbers look solid",
+      "at": {
+        "day": -11,
+        "time": "17:17"
+      },
+      "id": "E0341"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "at": {
+        "day": -5,
+        "time": "17:29"
+      },
+      "id": "E0342"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -4
+      },
+      "at": {
+        "day": -5,
+        "time": "17:51"
+      },
+      "id": "E0343"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -1,
+        "time": "09:35"
+      },
+      "id": "E0344"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": 1
+      },
+      "at": {
+        "day": -1,
+        "time": "10:16"
+      },
+      "id": "E0345"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Left voicemail for seller",
+      "at": {
+        "day": -1,
+        "time": "14:46"
+      },
+      "id": "E0346"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 229000
+      },
+      "at": {
+        "day": 0,
+        "minutes_ago": 162
+      },
+      "id": "E0347"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller asked about closing timeline",
+      "at": {
+        "day": 0,
+        "minutes_ago": 93
+      },
+      "id": "E0348"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": 0
+      },
+      "at": {
+        "day": 0,
+        "minutes_ago": 20
+      },
+      "id": "E0349"
+    },
+    {
+      "deal_id": "D27",
+      "actor": "priya",
+      "type": "estimate_edit",
+      "field": "arv_estimate",
+      "old": 366000,
+      "new": 338000,
+      "at": {
+        "day": 0,
+        "minutes_ago": 1
+      },
+      "id": "E0350"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -24,
+        "time": "10:52"
+      },
+      "id": "E0351"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -21
+      },
+      "at": {
+        "day": -24,
+        "time": "11:38"
+      },
+      "id": "E0352"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Left voicemail for seller",
+      "at": {
+        "day": -24,
+        "time": "12:11"
+      },
+      "id": "E0353"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -20,
+        "time": "14:10"
+      },
+      "id": "E0354"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -18
+      },
+      "at": {
+        "day": -20,
+        "time": "14:51"
+      },
+      "id": "E0355"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 98000
+      },
+      "at": {
+        "day": -18,
+        "time": "18:12"
+      },
+      "id": "E0356"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -17
+      },
+      "at": {
+        "day": -18,
+        "time": "18:50"
+      },
+      "id": "E0357"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Left voicemail for seller",
+      "at": {
+        "day": -18,
+        "time": "20:36"
+      },
+      "id": "E0358"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -16,
+        "time": "09:25"
+      },
+      "id": "E0359"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -13
+      },
+      "at": {
+        "day": -16,
+        "time": "09:43"
+      },
+      "id": "E0360"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 100000
+      },
+      "at": {
+        "day": -14,
+        "time": "13:24"
+      },
+      "id": "E0361"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": -11
+      },
+      "at": {
+        "day": -14,
+        "time": "14:16"
+      },
+      "id": "E0362"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller asked about closing timeline",
+      "at": {
+        "day": -14,
+        "time": "19:10"
+      },
+      "id": "E0363"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "under_contract",
+      "to": "due_diligence",
+      "at": {
+        "day": -8,
+        "time": "16:58"
+      },
+      "id": "E0364"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "next_step_rescheduled",
+      "body": "Review inspection report with investor",
+      "due": {
+        "day": 5
+      },
+      "reason": "Seller asked to push to next week",
+      "at": {
+        "day": -8,
+        "time": "17:08"
+      },
+      "id": "E0365"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "priya",
+      "type": "priority_flag",
+      "body": "Seller called the office. Follow up today.",
+      "at": {
+        "day": -7,
+        "time": "08:52"
+      },
+      "id": "E0366"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "priya",
+      "type": "estimate_edit",
+      "field": "arv_estimate",
+      "old": 163000,
+      "new": 157000,
+      "at": {
+        "day": -7,
+        "time": "10:04"
+      },
+      "id": "E0367"
+    },
+    {
+      "deal_id": "D28",
+      "actor": "daniel",
+      "type": "alert_snoozed",
+      "body": "Seller traveling, back next week",
+      "until": {
+        "day": 3
+      },
+      "at": {
+        "day": -7,
+        "time": "17:08"
+      },
+      "id": "E0368"
+    },
+    {
+      "deal_id": "D29",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -2,
+        "time": "09:04"
+      },
+      "id": "E0369"
+    },
+    {
+      "deal_id": "D29",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": 1
+      },
+      "at": {
+        "day": -2,
+        "time": "09:45"
+      },
+      "id": "E0370"
+    },
+    {
+      "deal_id": "D29",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller still interested, wants to think",
+      "at": {
+        "day": -2,
+        "time": "11:18"
+      },
+      "id": "E0371"
+    },
+    {
+      "deal_id": "D29",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -1,
+        "time": "11:17"
+      },
+      "id": "E0372"
+    },
+    {
+      "deal_id": "D29",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": 7
+      },
+      "at": {
+        "day": -1,
+        "time": "12:44"
+      },
+      "id": "E0373"
+    },
+    {
+      "deal_id": "D29",
+      "actor": "daniel",
+      "type": "hold_on",
+      "body": "Tenant lease ends next month",
+      "resume": {
+        "day": 7
+      },
+      "at": {
+        "day": 0,
+        "minutes_ago": 163
+      },
+      "id": "E0374"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "created",
+      "body": "Deal created",
+      "to": "new_lead",
+      "at": {
+        "day": -14,
+        "time": "09:42"
+      },
+      "id": "E0375"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Call seller to introduce and qualify",
+      "due": {
+        "day": -11
+      },
+      "at": {
+        "day": -14,
+        "time": "10:00"
+      },
+      "id": "E0376"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "new_lead",
+      "to": "evaluating",
+      "at": {
+        "day": -14,
+        "time": "13:31"
+      },
+      "id": "E0377"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -10
+      },
+      "at": {
+        "day": -14,
+        "time": "14:24"
+      },
+      "id": "E0378"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "fields": {
+        "offer_price": 238000
+      },
+      "at": {
+        "day": -13,
+        "time": "17:42"
+      },
+      "id": "E0379"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -10
+      },
+      "at": {
+        "day": -13,
+        "time": "18:13"
+      },
+      "id": "E0380"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -9,
+        "time": "18:55"
+      },
+      "id": "E0381"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": -6
+      },
+      "at": {
+        "day": -9,
+        "time": "19:20"
+      },
+      "id": "E0382"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Texted seller, waiting on reply",
+      "at": {
+        "day": -9,
+        "time": "20:02"
+      },
+      "id": "E0383"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "evaluating",
+      "reason": "Seller disclosed new repairs; re-estimating",
+      "at": {
+        "day": -8,
+        "time": "10:26"
+      },
+      "id": "E0384"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Walkthrough and repair estimate",
+      "due": {
+        "day": -6
+      },
+      "at": {
+        "day": -8,
+        "time": "11:17"
+      },
+      "id": "E0385"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "note",
+      "body": "Seller still interested, wants to think",
+      "at": {
+        "day": -8,
+        "time": "11:52"
+      },
+      "id": "E0386"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "evaluating",
+      "to": "offer_sent",
+      "at": {
+        "day": -4,
+        "time": "13:40"
+      },
+      "id": "E0387"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Follow up with seller on offer",
+      "due": {
+        "day": -1
+      },
+      "at": {
+        "day": -4,
+        "time": "13:50"
+      },
+      "id": "E0388"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "offer_sent",
+      "to": "negotiating",
+      "at": {
+        "day": -3,
+        "time": "16:44"
+      },
+      "id": "E0389"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "next_step_set",
+      "body": "Respond to seller counter",
+      "due": {
+        "day": 1
+      },
+      "at": {
+        "day": -3,
+        "time": "17:07"
+      },
+      "id": "E0390"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "next_step_rescheduled",
+      "body": "Confirm earnest money received",
+      "due": {
+        "day": 2
+      },
+      "reason": "Inspector rescheduled",
+      "at": {
+        "day": -1,
+        "time": "13:55"
+      },
+      "id": "E0391"
+    },
+    {
+      "deal_id": "D30",
+      "actor": "daniel",
+      "type": "stage_change",
+      "from": "negotiating",
+      "to": "under_contract",
+      "fields": {
+        "contract_price": 263000
+      },
+      "at": {
+        "day": 0,
+        "minutes_ago": 255
+      },
+      "id": "E0392"
+    }
+  ],
+  "eod_notes": [
+    {
+      "agent": "daniel",
+      "day": -5,
+      "at": {
+        "day": -5,
+        "time": "17:12"
+      },
+      "body": "Quiet day, caught up on follow-ups."
+    },
+    {
+      "agent": "daniel",
+      "day": -4,
+      "at": {
+        "day": -4,
+        "time": "17:26"
+      },
+      "body": "Walked two properties in Fort Worth."
+    },
+    {
+      "agent": "daniel",
+      "day": -2,
+      "at": {
+        "day": -2,
+        "time": "17:19"
+      },
+      "body": "Quiet day, caught up on follow-ups."
+    },
+    {
+      "agent": "daniel",
+      "day": -1,
+      "at": {
+        "day": -1,
+        "time": "17:03"
+      },
+      "body": "Sent two offers, title confirmed on one."
+    }
+  ]
+}
