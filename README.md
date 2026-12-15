@@ -37,6 +37,26 @@ The full list is in [deliverables/DECISION_LOG.md](deliverables/DECISION_LOG.md)
 2. **"Stale" depends on the stage.** A new lead goes cold after 2 days without work; due diligence gets 7. Snoozing or holding a deal doesn't count as work, and alerts can't be dismissed, only fixed or snoozed with a reason.
 3. **History is append-only.** Every change is written as an event that can't be edited, so Priya can answer "what happened on this deal?" without asking Daniel.
 
+## How a deal goes stale
+
+A deal is **stale** (shown gray, with a snowflake) when its agent hasn't worked on it for more than a set number of days. The limit depends on the stage, because some stages naturally move faster than others:
+
+| Stage | Stale after more than | Why |
+|---|---|---|
+| New Lead | 2 days | A fresh lead cools fast; the seller should hear back quickly. |
+| Evaluating | 5 days | Visiting the house and estimating repairs takes a few days. |
+| Offer Sent | 3 days | A seller usually answers an offer within days; silence means follow up. |
+| Negotiating | 3 days | Counteroffers lose momentum if nobody replies. |
+| Under Contract | 5 days | Earnest money and paperwork need steady attention. |
+| Due Diligence | 7 days | Inspection, title, and financing take about a week. |
+| Closing | 3 days | The closing date is set; nothing should sit idle. |
+
+**What counts as work:** anything the deal's own agent does on it, like a note, a stage move, a next step set or finished, or an edit. Snoozing, putting on hold, unsnoozing, and acknowledging a flag don't count, and neither does anything Priya does, so the clock can't be reset without real work.
+
+**How days are counted:** calendar days in Eastern Time, weekends included, from the agent's last work. If the agent hasn't worked on the deal yet, the count starts from when it was created or reassigned to them. A deal on hold never goes stale, and Closed and Dead deals never do.
+
+The rule is in [src/lib/rules/alerts.ts](src/lib/rules/alerts.ts), and its tests are in [tests/rules/alerts.test.ts](tests/rules/alerts.test.ts).
+
 ## Architecture
 
 | Part | Choice | Why |
