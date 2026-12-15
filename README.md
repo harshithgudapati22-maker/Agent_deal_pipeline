@@ -2,10 +2,10 @@
 
 A deal pipeline for a real estate agent who buys houses for investors, and for his manager. It keeps the agent's 30 live deals from slipping, and lets the manager see the whole pipeline without a status meeting.
 
-**Live URL:** https://agent-deal-pipeline.vercel.app
-**Track:** 2, Agent Deal Pipeline
-**Video walkthrough:** https://drive.google.com/file/d/18oAVggtBte4DwUiVml7nMOhLSSUofauG/view?usp=sharing
-**Demo login:** none needed. Pick **Agent → Daniel** or **Manager → Priya** on the first page.
+- **Live URL:** https://agent-deal-pipeline.vercel.app
+- **Track:** 2, Agent Deal Pipeline
+- **Video walkthrough:** https://drive.google.com/file/d/18oAVggtBte4DwUiVml7nMOhLSSUofauG/view?usp=sharing
+- **Demo login:** none needed. Pick **Agent → Daniel** or **Manager → Priya** on the first page.
 
 ---
 
@@ -170,4 +170,3 @@ See [deliverables/AI_LOG.md](deliverables/AI_LOG.md) and the exported AI interac
 - The demo clock and Reset are shared by everyone using the site at the same time.
 - Staleness counts weekends as normal days.
 - Alex is a test agent with no deals of his own.
-- _Add anything unfinished or fragile here before submitting._
