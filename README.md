@@ -31,7 +31,7 @@ Daniel works with investors. Homeowner leads come in, he evaluates the house, ma
 
 ## Key decisions
 
-The full list is in [docs/DECISION_LOG.md](docs/DECISION_LOG.md). The top three:
+The full list is in [deliverables/DECISION_LOG.md](deliverables/DECISION_LOG.md). The top three:
 
 1. **The stages follow an investor buying a house,** not a listing agent selling one: New Lead → Evaluating → Offer Sent → Negotiating → Under Contract → Due Diligence → Closing, then Closed or Dead. Only two backward moves are allowed, and each needs a reason.
 2. **"Stale" depends on the stage.** A new lead goes cold after 2 days without work; due diligence gets 7. Snoozing or holding a deal doesn't count as work, and alerts can't be dismissed, only fixed or snoozed with a reason.
@@ -142,7 +142,7 @@ python3 scripts/seed-tools/check_seed.py data/closer-seed.json data/properties.j
 
 ## AI usage
 
-See [docs/AI_LOG.md](docs/AI_LOG.md) and the exported AI interaction history linked there.
+See [deliverables/AI_LOG.md](deliverables/AI_LOG.md) and the exported AI interaction history linked there.
 
 ## Known limitations
 

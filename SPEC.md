@@ -2,7 +2,7 @@
 
 This is the full build spec for **Closer**, a deal pipeline app for a real estate agent who works with investors, and for his manager. It is written for Claude Code (or any developer) to build from, top to bottom.
 
-Every product decision here was made on purpose. If something is not in this spec, do not add it. If something in this spec is unclear, pick the simplest reading, write the choice in `docs/DECISION_LOG.md`, and move on.
+Every product decision here was made on purpose. If something is not in this spec, do not add it. If something in this spec is unclear, pick the simplest reading, write the choice in `deliverables/DECISION_LOG.md`, and move on.
 
 - Challenge: Track 2, Agent Deal Pipeline (`kudithipudi/intern-build-challenge`)
 - Visual reference: the Closer mockup canvas (10 screens). Match its layout and colors.
@@ -693,7 +693,7 @@ src/
 tests/rules/*.test.ts
 data/properties.json, data/closer-seed.json
 scripts/seed-tools/generate_seed.py, check_seed.py
-docs/AI_LOG.md, docs/DECISION_LOG.md
+deliverables/AI_LOG.md, deliverables/DECISION_LOG.md
 ```
 
 **package.json scripts:** `dev`, `build`, `start`, `lint`, `typecheck` (`tsc --noEmit`), `test` (`vitest run`), `db:generate`, `db:migrate`, `db:seed` (`tsx src/lib/seed/run.ts`).
@@ -761,8 +761,8 @@ Real login and passwords, email or push notifications, dark mode, drag and drop,
 - [ ] A usable mobile layout.
 - [ ] Tests for the stage-transition and staleness rules.
 - [ ] A public repo with a README a stranger can follow.
-- [ ] AI interaction history, plus `docs/AI_LOG.md` (one page).
-- [ ] `docs/DECISION_LOG.md` (one page: five decisions, including product, technical, and hosting decisions).
+- [ ] AI interaction history, plus `deliverables/AI_LOG.md` (one page).
+- [ ] `deliverables/DECISION_LOG.md` (one page: five decisions, including product, technical, and hosting decisions).
 - [ ] A 3 to 5 minute video.
 
 **Send in one message:** name, email, resume or LinkedIn; Track 2 Agent Deal Pipeline; deployed URL; repo URL; video URL; AI history exports; start and end time of the 24 hours (with time zone) and hours actually worked.

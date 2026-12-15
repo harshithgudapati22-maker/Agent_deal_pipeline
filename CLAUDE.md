@@ -8,5 +8,5 @@ Read `SPEC.md` first. It is the full build spec, and every product decision in i
 - The server checks roles on every query and action.
 - Get "now" only from `getNow()`. Use Eastern Time for every "today" and "5 PM" decision.
 - Load demo data from `data/closer-seed.json`. Do not hand-write deals. The Python scripts in `scripts/seed-tools/` regenerate and check it.
-- Don't add features that aren't in the spec. If something is unclear, choose the simplest option and add a line to `docs/DECISION_LOG.md`.
+- Don't add features that aren't in the spec. If something is unclear, choose the simplest option and add a line to `deliverables/DECISION_LOG.md`.
 - Never commit `.env` files or secrets.
